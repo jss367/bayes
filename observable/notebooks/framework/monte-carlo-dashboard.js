@@ -100,19 +100,34 @@ class TrialSimulator {
 
 // Run Monte Carlo simulation
 function runMonteCarlo(pTreatment, pControl, nTrials = 300) {
-  const bayesianStops = [];
-  const frequentistStops = [];
-  let bayesianPositive = 0;
-  let frequentistPositive = 0;
-
+  const results = [];
   for (let i = 0; i < nTrials; i++) {
-    const sim = new TrialSimulator({ pTreatment, pControl });
-    const result = sim.runTrial();
-    bayesianStops.push(result.bayesianStopped);
-    frequentistStops.push(result.frequentistStopped);
-    if (result.bayesianDetected) bayesianPositive++;
-    if (result.frequentistDetected) frequentistPositive++;
+    results.push(new TrialSimulator({ pTreatment, pControl }).runTrial());
   }
+  return summarizeMonteCarlo(pTreatment, pControl, results);
+}
+
+// Same as runMonteCarlo, but yields to the event loop between small chunks of
+// trials so the page stays responsive. Returns null if `isCancelled()` becomes true.
+async function runMonteCarloAsync(pTreatment, pControl, nTrials = 300, { isCancelled = () => false, chunkMs = 16 } = {}) {
+  const results = [];
+  while (results.length < nTrials) {
+    const start = performance.now();
+    do {
+      results.push(new TrialSimulator({ pTreatment, pControl }).runTrial());
+    } while (results.length < nTrials && performance.now() - start < chunkMs);
+    await new Promise(r => setTimeout(r, 0));
+    if (isCancelled()) return null;
+  }
+  return summarizeMonteCarlo(pTreatment, pControl, results);
+}
+
+function summarizeMonteCarlo(pTreatment, pControl, results) {
+  const nTrials = results.length;
+  const bayesianStops = results.map(r => r.bayesianStopped);
+  const frequentistStops = results.map(r => r.frequentistStopped);
+  const bayesianPositive = results.filter(r => r.bayesianDetected).length;
+  const frequentistPositive = results.filter(r => r.frequentistDetected).length;
 
   const mean = arr => arr.reduce((a, b) => a + b, 0) / arr.length;
 
@@ -150,6 +165,7 @@ export function MonteCarloDashboard(options = {}) {
 
   let data = null;
   let selectedIndex = 2; // Start with moderate
+  let currentRun = 0;
 
   container.innerHTML = `
     <style>
@@ -225,12 +241,15 @@ export function MonteCarloDashboard(options = {}) {
 
   async function runAndRender() {
     const s = scenarios[selectedIndex];
+    const runId = ++currentRun;
     container.querySelector("#insight").textContent = "Running simulation...";
 
-    // Run in next tick to allow UI update
-    await new Promise(r => setTimeout(r, 10));
+    // Run in yielded chunks so the UI stays responsive; a newer run cancels this one
+    const result = await runMonteCarloAsync(s.pTreatment, s.pControl, options.nTrials ?? 300,
+      { isCancelled: () => runId !== currentRun });
+    if (!result) return;
 
-    data = runMonteCarlo(s.pTreatment, s.pControl, options.nTrials ?? 300);
+    data = result;
     render();
   }
 
@@ -364,4 +383,4 @@ export function MonteCarloDashboard(options = {}) {
   return container;
 }
 
-export { TrialSimulator, runMonteCarlo };
+export { TrialSimulator, runMonteCarlo, runMonteCarloAsync };

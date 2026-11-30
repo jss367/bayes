@@ -148,6 +148,11 @@ export function StepThroughSimulator(options = {}) {
   const width = 400;
   const height = 250;
 
+  // Initial slider values from the configured rates
+  const initT = Math.round(params.pTreatment * 100);
+  const initC = Math.round(params.pControl * 100);
+  const initEffect = initT - initC;
+
   // Build UI
   container.innerHTML = `
     <style>
@@ -179,15 +184,15 @@ export function StepThroughSimulator(options = {}) {
 
     <div class="sim-params">
       <div class="sim-param">
-        <label>Treatment: <span id="param-t-val">60%</span></label>
-        <input type="range" id="param-t" min="10" max="90" value="60" step="5">
+        <label>Treatment: <span id="param-t-val">${initT}%</span></label>
+        <input type="range" id="param-t" min="10" max="90" value="${initT}" step="5">
       </div>
       <div class="sim-param">
-        <label>Control: <span id="param-c-val">40%</span></label>
-        <input type="range" id="param-c" min="10" max="90" value="40" step="5">
+        <label>Control: <span id="param-c-val">${initC}%</span></label>
+        <input type="range" id="param-c" min="10" max="90" value="${initC}" step="5">
       </div>
       <div class="sim-param">
-        <label>Effect: <span id="param-effect">+20%</span></label>
+        <label>Effect: <span id="param-effect">${(initEffect >= 0 ? "+" : "") + initEffect}%</span></label>
       </div>
     </div>
 

@@ -536,19 +536,33 @@
         }
 
         runScenario(pTreatment, pControl, nTrials, label) {
-            const bayesianStops = [];
-            const frequentistStops = [];
-            let bayesianPositive = 0;
-            let frequentistPositive = 0;
-
+            const results = [];
             for (let i = 0; i < nTrials; i++) {
-                const sim = new TrialSimulator({ pTreatment, pControl });
-                const result = sim.runTrial();
-                bayesianStops.push(result.bayesianStopped);
-                frequentistStops.push(result.frequentistStopped);
-                if (result.bayesianConclusion === "detected") bayesianPositive++;
-                if (result.frequentistConclusion === "significant") frequentistPositive++;
+                results.push(new TrialSimulator({ pTreatment, pControl }).runTrial());
             }
+            return this.summarizeScenario(pTreatment, pControl, results, label);
+        }
+
+        // Same as runScenario, but yields to the event loop between small
+        // chunks of trials so the page stays responsive.
+        async runScenarioAsync(pTreatment, pControl, nTrials, label) {
+            const results = [];
+            while (results.length < nTrials) {
+                const start = performance.now();
+                do {
+                    results.push(new TrialSimulator({ pTreatment, pControl }).runTrial());
+                } while (results.length < nTrials && performance.now() - start < 16);
+                await new Promise(resolve => setTimeout(resolve, 0));
+            }
+            return this.summarizeScenario(pTreatment, pControl, results, label);
+        }
+
+        summarizeScenario(pTreatment, pControl, results, label) {
+            const nTrials = results.length;
+            const bayesianStops = results.map(r => r.bayesianStopped);
+            const frequentistStops = results.map(r => r.frequentistStopped);
+            const bayesianPositive = results.filter(r => r.bayesianConclusion === "detected").length;
+            const frequentistPositive = results.filter(r => r.frequentistConclusion === "significant").length;
 
             const mean = arr => arr.reduce((a, b) => a + b, 0) / arr.length;
             const median = arr => {
@@ -866,9 +880,7 @@
                 d3.select("#progress-bar").classed("active", true);
 
                 // Run in chunks to allow UI updates
-                await new Promise(resolve => setTimeout(resolve, 50));
-
-                const result = self.runScenario(pTreatment, pControl, nTrials,
+                const result = await self.runScenarioAsync(pTreatment, pControl, nTrials,
                     `custom_${(pTreatment*100).toFixed(0)}_${(pControl*100).toFixed(0)}`);
 
                 // Add to data if not duplicate

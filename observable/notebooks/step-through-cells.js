@@ -149,6 +149,8 @@ class TrialSimulator {
 // CELL 4: Generate Trial (reactive to params)
 // ============================================================================
 // trial = {
+//   trialSeed; // re-run when "New Trial" is pressed
+//   mutable currentStep = 0;
 //   const sim = new TrialSimulator(params);
 //   return sim.runTrial();
 // }
@@ -157,6 +159,8 @@ class TrialSimulator {
 // CELL 5: Mutable State for Animation
 // ============================================================================
 // mutable currentStep = 0
+
+// mutable trialSeed = 0
 
 // ============================================================================
 // CELL 6: Animation Controls
@@ -195,6 +199,13 @@ class TrialSimulator {
 //   };
 //
 //   div.querySelector("#reset").onclick = () => { mutable currentStep = 0; };
+//
+//   div.querySelector("#newTrial").onclick = () => {
+//     clearInterval(interval);
+//     mutable trialSeed++;
+//   };
+//
+//   invalidation.then(() => clearInterval(interval));
 //
 //   return div;
 // }
