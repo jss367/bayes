@@ -1,0 +1,232 @@
+[
+  {
+    "label": "null_50",
+    "true_effect": 0.0,
+    "p_treatment": 0.5,
+    "p_control": 0.5,
+    "is_null_scenario": true,
+    "n_trials": 1000,
+    "bayesian_mean_stop": 58.782,
+    "bayesian_median_stop": 82.0,
+    "frequentist_mean_stop": 100.0,
+    "frequentist_median_stop": 100.0,
+    "bayesian_positive_rate": 0.523,
+    "frequentist_positive_rate": 0.035,
+    "bayesian_conclusions": {
+      "treatment_better": 258,
+      "control_better": 265,
+      "inconclusive": 477
+    },
+    "frequentist_conclusions": {
+      "significant": 35,
+      "not_significant": 965
+    }
+  },
+  {
+    "label": "null_30",
+    "true_effect": 0.0,
+    "p_treatment": 0.3,
+    "p_control": 0.3,
+    "is_null_scenario": true,
+    "n_trials": 1000,
+    "bayesian_mean_stop": 60.94,
+    "bayesian_median_stop": 91.0,
+    "frequentist_mean_stop": 100.0,
+    "frequentist_median_stop": 100.0,
+    "bayesian_positive_rate": 0.51,
+    "frequentist_positive_rate": 0.023,
+    "bayesian_conclusions": {
+      "treatment_better": 250,
+      "control_better": 260,
+      "inconclusive": 490
+    },
+    "frequentist_conclusions": {
+      "significant": 23,
+      "not_significant": 977
+    }
+  },
+  {
+    "label": "null_70",
+    "true_effect": 0.0,
+    "p_treatment": 0.7,
+    "p_control": 0.7,
+    "is_null_scenario": true,
+    "n_trials": 1000,
+    "bayesian_mean_stop": 62.843,
+    "bayesian_median_stop": 100.0,
+    "frequentist_mean_stop": 100.0,
+    "frequentist_median_stop": 100.0,
+    "bayesian_positive_rate": 0.493,
+    "frequentist_positive_rate": 0.029,
+    "bayesian_conclusions": {
+      "treatment_better": 245,
+      "control_better": 248,
+      "inconclusive": 507
+    },
+    "frequentist_conclusions": {
+      "significant": 29,
+      "not_significant": 971
+    }
+  },
+  {
+    "label": "small_effect_10",
+    "true_effect": 0.10000000000000003,
+    "p_treatment": 0.55,
+    "p_control": 0.45,
+    "is_null_scenario": false,
+    "n_trials": 1000,
+    "bayesian_mean_stop": 46.345,
+    "bayesian_median_stop": 34.0,
+    "frequentist_mean_stop": 100.0,
+    "frequentist_median_stop": 100.0,
+    "bayesian_positive_rate": 0.737,
+    "frequentist_positive_rate": 0.274,
+    "bayesian_conclusions": {
+      "treatment_better": 644,
+      "control_better": 93,
+      "inconclusive": 263
+    },
+    "frequentist_conclusions": {
+      "significant": 274,
+      "not_significant": 726
+    }
+  },
+  {
+    "label": "small_effect_10b",
+    "true_effect": 0.09999999999999998,
+    "p_treatment": 0.5,
+    "p_control": 0.4,
+    "is_null_scenario": false,
+    "n_trials": 1000,
+    "bayesian_mean_stop": 45.986,
+    "bayesian_median_stop": 33.0,
+    "frequentist_mean_stop": 100.0,
+    "frequentist_median_stop": 100.0,
+    "bayesian_positive_rate": 0.755,
+    "frequentist_positive_rate": 0.284,
+    "bayesian_conclusions": {
+      "treatment_better": 662,
+      "control_better": 93,
+      "inconclusive": 245
+    },
+    "frequentist_conclusions": {
+      "significant": 284,
+      "not_significant": 716
+    }
+  },
+  {
+    "label": "moderate_effect_20",
+    "true_effect": 0.19999999999999996,
+    "p_treatment": 0.6,
+    "p_control": 0.4,
+    "is_null_scenario": false,
+    "n_trials": 1000,
+    "bayesian_mean_stop": 26.942,
+    "bayesian_median_stop": 16.5,
+    "frequentist_mean_stop": 100.0,
+    "frequentist_median_stop": 100.0,
+    "bayesian_positive_rate": 0.956,
+    "frequentist_positive_rate": 0.766,
+    "bayesian_conclusions": {
+      "treatment_better": 925,
+      "control_better": 31,
+      "inconclusive": 44
+    },
+    "frequentist_conclusions": {
+      "significant": 766,
+      "not_significant": 234
+    }
+  },
+  {
+    "label": "moderate_effect_20b",
+    "true_effect": 0.20000000000000007,
+    "p_treatment": 0.55,
+    "p_control": 0.35,
+    "is_null_scenario": false,
+    "n_trials": 1000,
+    "bayesian_mean_stop": 26.83,
+    "bayesian_median_stop": 16.0,
+    "frequentist_mean_stop": 100.0,
+    "frequentist_median_stop": 100.0,
+    "bayesian_positive_rate": 0.958,
+    "frequentist_positive_rate": 0.778,
+    "bayesian_conclusions": {
+      "treatment_better": 925,
+      "control_better": 33,
+      "inconclusive": 42
+    },
+    "frequentist_conclusions": {
+      "significant": 778,
+      "not_significant": 222
+    }
+  },
+  {
+    "label": "large_effect_40",
+    "true_effect": 0.39999999999999997,
+    "p_treatment": 0.7,
+    "p_control": 0.3,
+    "is_null_scenario": false,
+    "n_trials": 1000,
+    "bayesian_mean_stop": 9.338,
+    "bayesian_median_stop": 7.0,
+    "frequentist_mean_stop": 100.0,
+    "frequentist_median_stop": 100.0,
+    "bayesian_positive_rate": 1.0,
+    "frequentist_positive_rate": 1.0,
+    "bayesian_conclusions": {
+      "treatment_better": 993,
+      "control_better": 7,
+      "inconclusive": 0
+    },
+    "frequentist_conclusions": {
+      "significant": 1000,
+      "not_significant": 0
+    }
+  },
+  {
+    "label": "large_effect_40b",
+    "true_effect": 0.4,
+    "p_treatment": 0.8,
+    "p_control": 0.4,
+    "is_null_scenario": false,
+    "n_trials": 1000,
+    "bayesian_mean_stop": 9.16,
+    "bayesian_median_stop": 6.0,
+    "frequentist_mean_stop": 100.0,
+    "frequentist_median_stop": 100.0,
+    "bayesian_positive_rate": 1.0,
+    "frequentist_positive_rate": 1.0,
+    "bayesian_conclusions": {
+      "treatment_better": 997,
+      "control_better": 3,
+      "inconclusive": 0
+    },
+    "frequentist_conclusions": {
+      "significant": 1000,
+      "not_significant": 0
+    }
+  },
+  {
+    "label": "very_large_effect_40",
+    "true_effect": 0.4,
+    "p_treatment": 0.9,
+    "p_control": 0.5,
+    "is_null_scenario": false,
+    "n_trials": 1000,
+    "bayesian_mean_stop": 8.972,
+    "bayesian_median_stop": 7.0,
+    "frequentist_mean_stop": 100.0,
+    "frequentist_median_stop": 100.0,
+    "bayesian_positive_rate": 1.0,
+    "frequentist_positive_rate": 1.0,
+    "bayesian_conclusions": {
+      "treatment_better": 1000,
+      "control_better": 0,
+      "inconclusive": 0
+    },
+    "frequentist_conclusions": {
+      "significant": 1000,
+      "not_significant": 0
+    }
+  }
+]

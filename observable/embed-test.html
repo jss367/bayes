@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Embedding Test - Bayesian vs Frequentist</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            line-height: 1.6;
+            color: #333;
+        }
+        h1 { color: #2c3e50; }
+        p { margin: 1em 0; }
+        .demo-container {
+            margin: 30px 0;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 0.9em;
+        }
+        pre {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+        pre code {
+            background: none;
+            padding: 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Blog Embedding Test</h1>
+
+    <p>This page demonstrates how to embed the Bayesian vs Frequentist visualization in a blog post using the ES module approach.</p>
+
+    <h2>The Visualization</h2>
+
+    <p>Below is the interactive step-through simulator, embedded using a simple JavaScript import:</p>
+
+    <div class="demo-container" id="viz-container"></div>
+
+    <h2>How It Works</h2>
+
+    <p>The visualization shows a simulated clinical trial comparing treatment (e.g., 60% success rate) vs control (40% success rate). As patients are added:</p>
+
+    <ul>
+        <li><strong>Bayesian approach:</strong> Stops when either arm has at least a 95% posterior probability of being better.</li>
+        <li><strong>Frequentist approach:</strong> Uses a two-sided Fisher exact test at the planned final sample size. A final p-value below 0.05 counts as significant.</li>
+    </ul>
+
+    <p>The chart shows how the p-value changes as patients enroll. An interim crossing can disappear before the final test.</p>
+
+    <h2>Monte Carlo Dashboard</h2>
+
+    <p>This second visualization runs hundreds of simulated trials to show aggregate statistics:</p>
+
+    <div class="demo-container" id="mc-container"></div>
+
+    <h2>Embedding Code</h2>
+
+    <p>To embed these in your own blog, use:</p>
+
+    <pre><code>&lt;div id="viz-container"&gt;&lt;/div&gt;
+&lt;script type="module"&gt;
+  import { StepThroughSimulator } from "./path/to/trial-simulator.js";
+  import { MonteCarloDashboard } from "./path/to/monte-carlo-dashboard.js";
+
+  document.getElementById("viz-container").appendChild(StepThroughSimulator());
+  // or
+  document.getElementById("viz-container").appendChild(MonteCarloDashboard());
+&lt;/script&gt;</code></pre>
+
+    <p>Or, for Observable Framework blogs:</p>
+
+    <pre><code>```js
+import { StepThroughSimulator } from "./components/trial-simulator.js"
+import { MonteCarloDashboard } from "./components/monte-carlo-dashboard.js"
+```
+
+```js
+StepThroughSimulator()
+```
+
+```js
+MonteCarloDashboard()
+```</code></pre>
+
+    <script type="module">
+        import { StepThroughSimulator } from "./notebooks/framework/trial-simulator.js";
+        import { MonteCarloDashboard } from "./notebooks/framework/monte-carlo-dashboard.js";
+
+        document.getElementById("viz-container").appendChild(StepThroughSimulator());
+        document.getElementById("mc-container").appendChild(MonteCarloDashboard({ nTrials: 200 }));
+    </script>
+</body>
+</html>
